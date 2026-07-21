@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="css/all.min.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body class="bg-amber-50">
+  <nav class="navbar navbar-expand-lg bg-white py-2">
+    <div class="container">
+      <div class="navbar-brand d-flex align-items-center column-gap-2">
+        <div class="logo">
+          <span class="d-flex align-items-center justify-content-center rounded-circle p-3">
+            <i class="fa-solid fa-utensils text-white"></i>
+          </span>
+        </div>
+        <div class="logo-text">
+          <h1 class="ts-6 fw-7 mb-1">What's For Dinner</h1>
+          <p class="mb-0 ts-9 fw-4 t-color-gray-500">Your daily meal inspiration</p>
+        </div>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto pt-3 pt-lg-0 gap-2">
+          <li class="nav-item">
+            <a class="nav-link t-color-gray-600 ts-7 fw-4 icon-iconHover" href="#">
+              <i class="fa-solid fa-bookmark"></i>
+              <span class="link-content d-lg-none"> Saved Recipes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link t-color-gray-600 ts-7 fw-4 icon-iconHover" href="#">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span class="link-content d-lg-none"> Recent</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link t-color-gray-600 ts-7 fw-4 icon-iconHover" href="#">
+              <i class="fa-solid fa-gear"></i>
+              <span class="link-content d-lg-none"> Settings</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <span class="user-img d-flex align-items-center justify-content-center rounded-circle overflow-hidden">
+              <img src="img/avatar.jpg" class="w-100 h-100 object-fit-cover" alt="Profile" />
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="meals" class="py-4 ">
+      <div class="container">
+        <div class="meal rounded-4 overflow-hidden shadow bg-white">
+          <div class="row align-items-lg-stretch gy-4">
+
+            <div class="col-lg-5">
+              <div class="meal-img position-relative h-100">
+                <div
+                  class="rate-box position-absolute d-flex align-items-center column-gap-2 rounded-pill bg-white py-2 px-3">
+                  <i class="fa-solid fa-star text-warning"></i>
+                  <span class="rate ts-8 fw-6" id="rate">4.9</span>
+                  <span class="reviews t-color-gray-500 ts-9">( <span id="reviews">478</span> reviews)</span>
+                </div>
+                <div class="img h-100">
+                  <img src="img/meal1.png" class="w-100 h-100 object-fit-cover" alt="Meal" id="img" />
+                </div>
+                <div class="position-absolute bottom-0 start-50 translate-middle-x w-100 px-3 pb-3">
+                  <div class="bg-white rounded-4 shadow py-3 px-2 d-flex justify-content-around text-center">
+                    <div class="d-flex flex-column align-items-center">
+                      <i class="fa-solid fa-clock f-color-primary mb-1 ts-7"></i>
+                      <span class="t-color-gray-500 ts-9 mb-1 fw-4">Prep Time</span>
+                      <span class="fw-7 ts-9 t-color-gray-900"><span id="prepTime"></span> min</span>
+                    </div>
+                    <div class="d-flex flex-column align-items-center">
+                      <i class="fa-solid fa-fire-burner text-danger mb-1 ts-7"></i>
+                      <span class="t-color-gray-500 ts-9 mb-1 fw-4">Cook Time</span>
+                      <span class="fw-7 ts-9 t-color-gray-900"><span id="cookTime"></span> min</span>
+                    </div>
+                    <div class="d-flex flex-column align-items-center">
+                      <i class="fa-solid fa-user-group text-primary mb-1 ts-7"></i>
+                      <span class="t-color-gray-500 ts-9 mb-1 fw-4">Servings</span>
+                      <span class="fw-7 ts-9 t-color-gray-900"><span id="serving"></span> people</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="meal-text px-5 py-4">
+                <div
+                  class="meal-info d-flex flex-column flex-md-row align-items-md-center justify-content-between column-gap-4">
+                  <div class="meal-title order-2 order-md-0 ">
+                    <div class="meal-badge d-flex align-items-center column-gap-3">
+                      <span class="badge rounded-pill fs-10 fw-6 bg-green-100 t-green-700 py-2 px-3"
+                        id="difficulty"></span>
+                      <span class="badge rounded-pill bg-blue-100 t-blue-700 fs-10 fw-6 py-2 px-3" id="category"></span>
+                    </div>
+                    <h2 class="ts-4 fw-6 my-2" id="mealTitle"></h2>
+                    <p class="ts-7 fw-4 t-color-gray-500" id="mealDec"></p>
+                  </div>
+                  <div
+                    class="meal-actions d-flex align-items-center column-gap-3 order-1 order-md-0 mb-3 mb-md-0 align-self-end align-self-md-center">
+                    <button class="f-color-primary p-3 rounded-4 border-0">
+                      <i class="fa-solid fa-bookmark"></i>
+                    </button>
+                    <button class="f-color-primary p-3 rounded-4 border-0">
+                      <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="alert" class="alert-box p-3 my-3 d-flex align-items-center column-gap-3 rounded-3 d-none">
+                  <div class="alert-icon">
+                    <span class="t-red-500 ts-20">
+                      <i class="fa-solid fa-triangle-exclamation"></i>
+                    </span>
+                  </div>
+                  <div class="alert-content">
+                    <h4 class="t-red-800 fw-8 ts-7">Extended Preparation Time</h4>
+                    <p class="mb-0 t-red-600">This recipe requires more than 45 minutes to prepare. Plan accordingly!
+                    </p>
+                  </div>
+                </div>
+
+                <div class="meal-content mt-4">
+                  <ul
+                    class="nav nav-tabs d-flex column-gap-2 align-items-center flex-nowrap justify-content-between  px-2"
+                    id="myTab">
+                    <li class="nav-item fw-6 ts-9 overflow-hidden ">
+                      <button class="nav-link active d-flex align-items-center column-gap-2" data-bs-toggle="tab"
+                        data-bs-target="#Ingredients-pane">
+                        <i class="fa-solid fa-list-check"></i>Ingredients
+                      </button>
+                    </li>
+                    <li class="nav-item fw-6 ts-9 overflow-hidden ">
+                      <button class="nav-link d-flex align-items-center column-gap-2" data-bs-toggle="tab"
+                        data-bs-target="#Instructions-pane">
+                        <i class="fa-solid fa-book-open"></i>Instructions
+                      </button>
+                    </li>
+                    <li class="nav-item fw-6 ts-9 overflow-hidden ">
+                      <button class="nav-link d-flex align-items-center column-gap-2" data-bs-toggle="tab"
+                        data-bs-target="#Nutrition-pane">
+                        <i class="fa-solid fa-chart-pie"></i>Nutrition
+                      </button>
+                    </li>
+                    <li class="nav-item fw-6 ts-9 overflow-hidden ">
+                      <button class="nav-link d-flex align-items-center column-gap-2" data-bs-toggle="tab"
+                        data-bs-target="#chefs-Tips-pane">
+                        <i class="fa-solid fa-lightbulb"></i>Chef's Tips
+                      </button>
+                    </li>
+                  </ul>
+
+                  <div class="tab-content mt-2 py-4 rounded-3">
+                    <div class="tab-pane fade show active" id="Ingredients-pane">
+                      <ul id="ingredients" class="list-unstyled bg-oreange-50 p-4 rounded-3">
+                        <li class="d-flex align-items-center column-gap-2 mb-3">
+                          <span
+                            class="numbering ts-10 fw-7 text-white bg-color-primary d-flex align-items-center justify-content-center rounded-circle">1</span>
+                          <span class="ingredient-Content ts-8 fw-4 t-color-gray-700"></span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="Instructions-pane">
+                      <ul id="instructions" class="list-unstyled px-2 py-3">
+                        <li class="d-flex align-items-center column-gap-2 mb-3">
+                          <span
+                            class="numbering ts-7 fw-7 text-white bg-color-primary d-flex align-items-center justify-content-center rounded-4">1</span>
+                          <span class="instruction-Content ts-8 fw-4 t-color-gray-700"></span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="Nutrition-pane">
+                      <div class="row g-3">
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-orange-100 t-orange-600"><i
+                                  class="fa-solid fa-fire"></i></span>
+                              <span class="t-color-gray-700">Calories</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="calories"></span> kcal</span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-blue-100 t-blue-600"><i
+                                  class="fa-solid fa-dumbbell"></i></span>
+                              <span class="t-color-gray-700">Protein</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="protein"></span> kcal</span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-yellow-100 t-yellow-600"><i
+                                  class="fa-solid fa-wheat-awn"></i></span>
+                              <span class="t-color-gray-700">Carbohydrates</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="carbohydrates"></span> kcal</span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-red-100 t-red-600"><i
+                                  class="fa-solid fa-droplet"></i></span>
+                              <span class="t-color-gray-700">Fat</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="fat"></span> kcal</span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-green-100 t-green-600"><i
+                                  class="fa-solid fa-seedling"></i></span>
+                              <span class="t-color-gray-700">Fiber</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="fiber"></span> kcal</span>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex align-items-center justify-content-between bg-gray-50 p-3 rounded-3">
+                            <div class="d-flex align-items-center column-gap-2 fw-5 ts-8">
+                              <span class="p-2 rounded-3 bg-pink-100 t-pink-600"><i class="fa-solid fa-cube"></i></span>
+                              <span class="t-color-gray-700">Sodium</span>
+                            </div>
+                            <span class="fw-8 ts-20"><span id="Sodium"></span> kcal</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="chefs-Tips-pane">
+                      <div class="teps d-flex flex-column row-gap-3">
+                        <ul class="list-unstyled" id="chefTips">
+                          <li class="item d-flex align-items-start column-gap-2 p-4 rounded-4 bg-amber-50">
+                            <span
+                              class="icon d-flex align-items-center justify-content-center rounded-circle bg-amber-600 ts-10">
+                              <i class="fa-solid fa-check text-white"></i>
+                            </span>
+                            <p class="t-color-gray-700 ts-8 mb-0">
+                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia aliquam quo exp tempora
+                              error modi!
+                            </p>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-main d-flex align-items-center column-gap-2 py-3 px-4 rounded-4 mt-3 ts-8 fw-6"
+                  onclick="genRandomNum()">
+                  <i class="fa-solid fa-rotate ts-9"></i> Try Another Recipe
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
