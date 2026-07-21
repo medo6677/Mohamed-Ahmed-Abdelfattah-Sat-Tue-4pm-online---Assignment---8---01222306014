@@ -317,16 +317,26 @@ nav {
     background: var(--gradient);
   }
 
+  .navbar-toggler {
+    --bs-border-width: none;
+
+    &:focus {
+      box-shadow: none;
+
+    }
+  }
+
   .user-img {
-  width: 2.5rem;
-  height: 2.5rem;
-  /* flex-shrink: 0; */
-  border: 2px solid var(--color-amber-400);
-}
+    width: 2.5rem;
+    height: 2.5rem;
+    /* flex-shrink: 0; */
+    border: 2px solid var(--color-amber-400);
+  }
 }
 
 #meals {
   min-height: 100dvh;
+
   .rate-box {
     top: 15px;
     left: 15px;
@@ -411,18 +421,21 @@ nav {
     }
   }
 }
+
 @media screen and (max-width:1200px) {
-  :root{
+  :root {
     font-size: 14px;
   }
 }
+
 @media screen and (max-width:786px) {
-  :root{
+  :root {
     font-size: 13px;
   }
 }
+
 @media screen and (max-width:425px) {
-  :root{
+  :root {
     font-size: 11px;
   }
 }
